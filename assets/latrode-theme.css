@@ -1,0 +1,245 @@
+/* ==========================================================================
+   latrode — capa de diseño sobre base.css
+   1) Tokens de forma (bordes/radios) coherentes con Montserrat + iconos Lucide
+   2) Tema oscuro (se activa con <html data-theme="dark">)
+   3) Botón de tema
+   4) UX responsive (móvil / tablet / escritorio)
+   Se carga DESPUÉS de base.css (ver snippets/stylesheets.liquid).
+   ========================================================================== */
+
+/* ---------- 1. Tokens de forma ---------- */
+:root {
+  /* Escala de radios: Montserrat es geométrica y Lucide usa terminaciones
+     redondeadas, por eso todo comparte la misma familia de esquinas suaves. */
+  --lt-radius-xs: 6px;
+  --lt-radius-sm: 10px;
+  --lt-radius-md: 12px;
+  --lt-radius-lg: 16px;
+  --lt-radius-pill: 999px;
+
+  /* Bordes finos y suaves; derivan del color de texto, así funcionan en claro y oscuro. */
+  --lt-border-width: 1px;
+  --lt-border: rgb(var(--color-foreground-rgb) / 0.14);
+  --lt-border-strong: rgb(var(--color-foreground-rgb) / 0.32);
+
+  --lt-ring: 0 0 0 2px var(--color-background), 0 0 0 4px rgb(var(--color-foreground-rgb) / 0.9);
+  --lt-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --lt-dur: 180ms;
+
+  /* Los iconos Lucide se dibujan en 24px; mantenemos el trazo constante al escalarlos. */
+  --lt-touch-target: 44px;
+}
+
+svg.lucide * { vector-effect: non-scaling-stroke; }
+
+body {
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Montserrat: cifras alineadas en precios y cantidades */
+.price,
+.price-item__group,
+.compare-at-price {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+::selection {
+  background: rgb(var(--color-foreground-rgb) / 0.88);
+  color: var(--color-background);
+}
+
+/* Foco visible consistente (teclado) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--lt-ring);
+  border-radius: var(--lt-radius-xs);
+}
+
+/* ---------- 2. Tema oscuro ---------- */
+html[data-theme='light'] { color-scheme: light; }
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Paleta oscura propia: neutros fríos, sin negro puro (evita halos y cansancio visual) */
+  --lt-bg: #0f1115;        --lt-bg-rgb: 15 17 21;
+  --lt-surface: #171a21;   --lt-surface-rgb: 23 26 33;
+  --lt-surface-2: #1f232c; --lt-surface-2-rgb: 31 35 44;
+  --lt-fg: #f2f4f8;        --lt-fg-rgb: 242 244 248;
+
+  --color-background: var(--lt-bg);
+  --color-background-rgb: var(--lt-bg-rgb);
+  --color-foreground: var(--lt-fg);
+  --color-foreground-rgb: var(--lt-fg-rgb);
+  --color-border: var(--lt-fg);
+  --color-border-rgb: var(--lt-fg-rgb);
+
+  /* Con fondo oscuro el tema ya usa opacidades más altas en secciones; igualamos las globales */
+  --opacity-5-15: 0.15;
+  --opacity-10-25: 0.25;
+  --opacity-35-55: 0.55;
+  --opacity-40-60: 0.6;
+  --opacity-30-60: 0.6;
+
+  --color-error: #ff7a7a;
+  --color-success: #4cd08a;
+
+  /* Botones */
+  --color-primary-button-text: var(--lt-bg);
+  --color-primary-button-background: var(--lt-fg);
+  --color-primary-button-border: var(--lt-fg);
+  --color-primary-button-hover-text: var(--lt-bg);
+  --color-primary-button-hover-background: #ffffff;
+  --color-primary-button-hover-border: #ffffff;
+  --color-primary-button-focus-outline: var(--lt-fg);
+
+  --color-secondary-button-text: var(--lt-fg);
+  --color-secondary-button-background: transparent;
+  --color-secondary-button-border: rgb(var(--lt-fg-rgb) / 0.4);
+  --color-secondary-button-hover-text: var(--lt-fg);
+  --color-secondary-button-hover-background: rgb(var(--lt-fg-rgb) / 0.08);
+  --color-secondary-button-hover-border: var(--lt-fg);
+
+  /* Campos de formulario */
+  --color-input-background: var(--lt-surface);
+  --color-input-text: var(--lt-fg);
+  --color-input-text-rgb: var(--lt-fg-rgb);
+  --color-input-border: rgb(var(--lt-fg-rgb) / 0.22);
+  --input-disabled-background-color: rgb(var(--lt-fg-rgb) / 0.08);
+  --input-disabled-border-color: rgb(var(--lt-fg-rgb) / 0.12);
+  --input-disabled-text-color: rgb(var(--lt-fg-rgb) / 0.45);
+  --checkbox-border: 1px solid rgb(var(--lt-fg-rgb) / 0.5);
+
+  /* Selectores de variante */
+  --color-variant-background: var(--lt-surface);
+  --color-variant-border: rgb(var(--lt-fg-rgb) / 0.22);
+  --color-variant-text: var(--lt-fg);
+  --color-variant-text-rgb: var(--lt-fg-rgb);
+  --color-variant-hover-background: var(--lt-surface-2);
+  --color-variant-hover-text: var(--lt-fg);
+  --color-variant-hover-border: rgb(var(--lt-fg-rgb) / 0.5);
+  --color-selected-variant-background: var(--lt-fg);
+  --color-selected-variant-border: var(--lt-fg);
+  --color-selected-variant-text: var(--lt-bg);
+  --color-selected-variant-text-rgb: var(--lt-bg-rgb);
+  --color-selected-variant-hover-background: #ffffff;
+  --color-selected-variant-hover-text: var(--lt-bg);
+  --color-selected-variant-hover-border: #ffffff;
+
+  /* Superficies flotantes */
+  --style-border-popover: 1px solid var(--lt-border);
+  --style-border-drawer: 1px solid var(--lt-border);
+  --color-drawer-shadow-rgb: 0 0 0;
+  --color-popover-shadow-rgb: 0 0 0;
+  --shadow-drawer: 0 8px 32px rgb(0 0 0 / 0.55);
+  --shadow-popover: 0 8px 28px rgb(0 0 0 / 0.5);
+
+  --lt-border: rgb(var(--lt-fg-rgb) / 0.14);
+  --lt-border-strong: rgb(var(--lt-fg-rgb) / 0.32);
+}
+
+/* Transición suave solo cuando la persona cambia el tema (clase puesta por JS no necesaria:
+   usamos la propiedad en elementos de superficie y respetamos reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .section,
+  .section-background,
+  .button,
+  .lt-theme-toggle {
+    transition: background-color var(--lt-dur) var(--lt-ease),
+      color var(--lt-dur) var(--lt-ease),
+      border-color var(--lt-dur) var(--lt-ease);
+  }
+}
+
+/* ---------- 3. Botón de tema ---------- */
+.lt-theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--lt-radius-pill);
+}
+
+.lt-theme-toggle .svg-wrapper { display: grid; place-items: center; }
+
+.lt-theme-toggle .lt-icon-sun { display: none; }
+html[data-theme='dark'] .lt-theme-toggle .lt-icon-sun { display: block; }
+html[data-theme='dark'] .lt-theme-toggle .lt-icon-moon { display: none; }
+
+@media (hover: hover) {
+  .lt-theme-toggle:hover { background: rgb(var(--color-foreground-rgb) / 0.08); }
+}
+
+/* ---------- 4. UX responsive ---------- */
+
+/* Todos los tamaños */
+html { scroll-padding-top: calc(var(--header-height, 60px) + 1rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Área táctil ampliada en acciones de cabecera sin alterar el layout */
+.header-actions__action::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.header-actions__action { position: relative; }
+
+/* Botones: feedback táctil/hover sutil y consistente */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button { transition: transform var(--lt-dur) var(--lt-ease), box-shadow var(--lt-dur) var(--lt-ease),
+      background-color var(--lt-dur) var(--lt-ease), color var(--lt-dur) var(--lt-ease),
+      border-color var(--lt-dur) var(--lt-ease); }
+  .button:hover { transform: translateY(-1px); }
+}
+.button:active { transform: translateY(0) scale(0.985); }
+
+/* Móvil (< 750px) */
+@media screen and (max-width: 749px) {
+  /* iOS hace zoom si el campo tiene < 16px */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+
+  :root {
+    --theme-drawer-width: min(30rem, 100vw);
+  }
+}
+
+/* Tablet (750–1199px) */
+@media screen and (min-width: 750px) and (max-width: 1199px) {
+  :root {
+    --sidebar-width: 22rem;
+    --theme-drawer-width: min(28rem, 92vw);
+  }
+}
+
+/* Dispositivos táctiles (móvil y tablet): objetivos de 44px, sin romper escritorio */
+@media (hover: none) and (pointer: coarse) {
+  .button,
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select {
+    min-height: var(--lt-touch-target);
+  }
+}
+
+/* Cuando la persona pide menos movimiento, quitamos transformaciones */
+@media (prefers-reduced-motion: reduce) {
+  .button:hover, .button:active { transform: none; }
+}
+
+/* Impresión: siempre claro */
+@media print {
+  html[data-theme='dark'] { --color-background: #fff; --color-foreground: #000; color-scheme: light; }
+}

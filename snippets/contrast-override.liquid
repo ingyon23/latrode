@@ -196,3 +196,76 @@
     {% endif %}
   {% endstyle %}
 {% endif %}
+
+{% comment %}
+  latrode — Tema oscuro.
+  Los colores de sección se "congelan" como hex al renderizar (p. ej. el blanco de la paleta),
+  así que las variables globales de html[data-theme='dark'] no los alcanzan. Aquí remapeamos,
+  solo cuando corresponde, los fondos NEUTROS CLAROS (y los velos negros translúcidos) a la
+  paleta oscura. Los fondos de marca/color (saturados u oscuros) se respetan tal cual.
+{% endcomment %}
+{%- liquid
+  assign lt_dark_mode = ''
+
+  if has_background
+    assign lt_b = background_color | color_brightness
+    assign lt_s = background_color | color_extract: 'saturation'
+    if background_color.alpha < 1 and lt_b < 40
+      assign lt_dark_mode = 'overlay'
+    elsif background_color.alpha == 1 and lt_b >= 200 and lt_s <= 15
+      if background_color.rgb == settings.page_background_color.rgb
+        assign lt_dark_mode = 'page'
+      else
+        assign lt_dark_mode = 'surface'
+      endif
+    endif
+  elsif text_color != blank
+    assign lt_t = text_color | color_brightness
+    assign lt_ts = text_color | color_extract: 'saturation'
+    if lt_t < 90 and lt_ts <= 20
+      assign lt_dark_mode = 'text'
+    endif
+  endif
+-%}
+
+{% if lt_dark_mode != blank %}
+  {% style %}
+    html[data-theme='dark'] .color-custom-{{ section_id }},
+    html[data-theme='dark'] .color-custom-{{ section_id }} .text-block {
+      {% case lt_dark_mode %}
+        {% when 'page' %}
+          --color-background: var(--lt-bg);
+          --color-background-rgb: var(--lt-bg-rgb);
+        {% when 'surface' %}
+          --color-background: var(--lt-surface);
+          --color-background-rgb: var(--lt-surface-rgb);
+        {% when 'overlay' %}
+          --color-background: rgb(var(--lt-fg-rgb) / 0.08);
+          --color-background-rgb: var(--lt-bg-rgb);
+      {% endcase %}
+
+      --opacity-5-15: 0.15;
+      --opacity-10-25: 0.25;
+      --opacity-35-55: 0.55;
+      --opacity-40-60: 0.6;
+      --opacity-30-60: 0.6;
+
+      --color: var(--lt-fg);
+      --color-rgb: var(--lt-fg-rgb);
+      --color-foreground: var(--lt-fg);
+      --color-foreground-rgb: var(--lt-fg-rgb);
+      --color-foreground-muted: rgb(var(--lt-fg-rgb) / var(--opacity-muted-text));
+      --color-foreground-subdued: rgb(var(--lt-fg-rgb) / var(--opacity-subdued-text));
+      --color-border: var(--lt-fg);
+      --color-border-rgb: var(--lt-fg-rgb);
+    }
+
+    html[data-theme='dark'] .color-custom-{{ section_id }} {
+      --input-disabled-background-color: rgb(var(--lt-fg-rgb) / 0.08);
+      --input-disabled-border-color: rgb(var(--lt-fg-rgb) / 0.12);
+      --input-disabled-text-color: rgb(var(--lt-fg-rgb) / 0.45);
+      --checkbox-border: 1px solid rgb(var(--lt-fg-rgb) / 0.5);
+      color: var(--lt-fg);
+    }
+  {% endstyle %}
+{% endif %}

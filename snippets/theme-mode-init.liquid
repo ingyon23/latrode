@@ -1,0 +1,25 @@
+{% doc %}
+  Aplica el tema (claro/oscuro) ANTES del primer pintado para evitar el parpadeo.
+  Orden de prioridad: preferencia guardada por la persona > preferencia del sistema.
+  Debe renderizarse en <head>, antes de las hojas de estilo.
+{% enddoc %}
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = 'light';
+    try {
+      var saved = localStorage.getItem('latrode-theme');
+      if (saved === 'light' || saved === 'dark') {
+        theme = saved;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        theme = 'dark';
+      }
+    } catch (e) {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+    }
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+  })();
+</script>

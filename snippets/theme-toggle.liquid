@@ -1,0 +1,31 @@
+{% doc %}
+  Botón para alternar entre tema claro y oscuro. Usa iconos Lucide (sun / moon).
+  El estado lo gestiona assets/latrode-theme.js.
+{% enddoc %}
+
+{%- liquid
+  assign lt_lang = request.locale.iso_code | slice: 0, 2
+  if lt_lang == 'es'
+    assign lt_to_dark = 'Cambiar a tema oscuro'
+    assign lt_to_light = 'Cambiar a tema claro'
+  else
+    assign lt_to_dark = 'Switch to dark theme'
+    assign lt_to_light = 'Switch to light theme'
+  endif
+-%}
+
+<button
+  type="button"
+  class="lt-theme-toggle header-actions__action"
+  data-lt-theme-toggle
+  data-label-to-dark="{{ lt_to_dark | escape }}"
+  data-label-to-light="{{ lt_to_light | escape }}"
+  aria-label="{{ lt_to_dark | escape }}"
+>
+  <span class="svg-wrapper">
+    {%- comment -%} Lucide: moon (se muestra en tema claro) {%- endcomment -%}
+    <svg class="lucide lt-icon-moon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="var(--icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></g></svg>
+    {%- comment -%} Lucide: sun (se muestra en tema oscuro) {%- endcomment -%}
+    <svg class="lucide lt-icon-sun" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="var(--icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></svg>
+  </span>
+</button>
