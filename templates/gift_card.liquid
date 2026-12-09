@@ -6,6 +6,7 @@
   dir="{{ request.locale.direction | default: 'ltr' }}"
 >
   <head>
+    {%- render 'theme-mode-init' -%}
     {%- render 'stylesheets' -%}
     {{ 'template-giftcard.css' | asset_url | stylesheet_tag }}
 

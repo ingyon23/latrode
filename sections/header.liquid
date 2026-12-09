@@ -337,6 +337,42 @@
   }
 </script>
 
+{%- liquid
+  # latrode: en tema oscuro la barra sigue la paleta oscura, salvo que tenga un color de marca propio
+  assign lt_top = section.settings.background_color_top | default: settings.page_background_color
+  assign lt_bot = section.settings.background_color_bottom | default: settings.page_background_color
+  assign lt_top_neutral = false
+  assign lt_bot_neutral = false
+
+  if lt_top.alpha == 1
+    if lt_top.rgb == settings.page_background_color.rgb
+      assign lt_top_neutral = true
+    elsif lt_top.red == lt_top.green and lt_top.green == lt_top.blue
+      if lt_top.red > 200
+        assign lt_top_neutral = true
+      endif
+    endif
+  endif
+
+  if lt_bot.alpha == 1
+    if lt_bot.rgb == settings.page_background_color.rgb
+      assign lt_bot_neutral = true
+    elsif lt_bot.red == lt_bot.green and lt_bot.green == lt_bot.blue
+      if lt_bot.red > 200
+        assign lt_bot_neutral = true
+      endif
+    endif
+  endif
+-%}
+{% if lt_top_neutral or lt_bot_neutral %}
+  {% style %}
+    html[data-theme='dark'] #header-component {
+      {% if lt_top_neutral %}--lt-header-top-dark: var(--lt-bg);{% endif %}
+      {% if lt_bot_neutral %}--lt-header-bottom-dark: var(--lt-bg);{% endif %}
+    }
+  {% endstyle %}
+{% endif %}
+
 <header-component
   id="header-component"
   class="{{ class }}"
@@ -360,8 +396,8 @@
     data-header-rows="single"
   {% endif %}
   style="
-    --color-background-top-row: rgba({{ section.settings.background_color_top.rgba | default: settings.page_background_color.rgba }});
-    --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
+    --color-background-top-row: var(--lt-header-top-dark, rgba({{ section.settings.background_color_top.rgba | default: settings.page_background_color.rgba }}));
+    --color-background-bottom-row: var(--lt-header-bottom-dark, rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }}));
     {% if transparent and text_color_transparent != blank %}
       --color-transparent-text: {{ text_color_transparent }};
       --color-transparent-text-rgb: {{ text_color_transparent.rgb }};

@@ -1,6 +1,6 @@
 {% doc %}
-  Aplica el tema (claro/oscuro) ANTES del primer pintado para evitar el parpadeo.
-  Orden de prioridad: preferencia guardada por la persona > preferencia del sistema.
+  Aplica el tema claro/oscuro según la preferencia del dispositivo, ANTES del primer pintado
+  (sin parpadeo) y se actualiza solo si el dispositivo cambia de modo. No hay botón de tema.
   Debe renderizarse en <head>, antes de las hojas de estilo.
 {% enddoc %}
 
@@ -8,18 +8,16 @@
 <script>
   (function () {
     var root = document.documentElement;
-    var theme = 'light';
-    try {
-      var saved = localStorage.getItem('latrode-theme');
-      if (saved === 'light' || saved === 'dark') {
-        theme = saved;
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        theme = 'dark';
-      }
-    } catch (e) {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function apply() {
+      var theme = mq && mq.matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      root.style.colorScheme = theme;
     }
-    root.setAttribute('data-theme', theme);
-    root.style.colorScheme = theme;
+    apply();
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', apply);
+      else if (mq.addListener) mq.addListener(apply);
+    }
   })();
 </script>

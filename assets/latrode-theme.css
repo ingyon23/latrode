@@ -146,35 +146,11 @@ html[data-theme='dark'] {
   body,
   .section,
   .section-background,
-  .button,
-  .lt-theme-toggle {
+  .button {
     transition: background-color var(--lt-dur) var(--lt-ease),
       color var(--lt-dur) var(--lt-ease),
       border-color var(--lt-dur) var(--lt-ease);
   }
-}
-
-/* ---------- 3. Botón de tema ---------- */
-.lt-theme-toggle {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-  border-radius: var(--lt-radius-pill);
-}
-
-.lt-theme-toggle .svg-wrapper { display: grid; place-items: center; }
-
-.lt-theme-toggle .lt-icon-sun { display: none; }
-html[data-theme='dark'] .lt-theme-toggle .lt-icon-sun { display: block; }
-html[data-theme='dark'] .lt-theme-toggle .lt-icon-moon { display: none; }
-
-@media (hover: hover) {
-  .lt-theme-toggle:hover { background: rgb(var(--color-foreground-rgb) / 0.08); }
 }
 
 /* ---------- 4. UX responsive ---------- */
@@ -237,6 +213,33 @@ html { scroll-padding-top: calc(var(--header-height, 60px) + 1rem); }
 /* Cuando la persona pide menos movimiento, quitamos transformaciones */
 @media (prefers-reduced-motion: reduce) {
   .button:hover, .button:active { transform: none; }
+}
+
+/* ---------- Menús y footer: más simples de usar ---------- */
+
+/* Footer: separado del contenido y con enlaces fáciles de tocar */
+footer { border-top: var(--lt-border-width) solid var(--lt-border); }
+
+.footer-content .menu__item a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  text-underline-offset: 0.28em;
+}
+@media (hover: hover) {
+  .footer-content .menu__item a:hover { text-decoration: underline; }
+}
+
+/* Menú principal (escritorio): enlaces con área cómoda y esquinas suaves */
+.menu-list__link { border-radius: var(--lt-radius-pill); }
+
+/* Menú móvil (drawer): filas grandes, fáciles de tocar con el pulgar */
+@media screen and (max-width: 749px) {
+  .menu-drawer__menu-item--mainlist,
+  .menu-drawer__menu-item--parent,
+  .menu-drawer__menu-item--child {
+    min-height: 48px;
+  }
+  .footer-content .menu__item a { padding-block: 0.5rem; }
 }
 
 /* Impresión: siempre claro */
