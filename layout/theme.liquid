@@ -17,6 +17,15 @@
 
     {%- render 'view-transition-opt-in' -%}
 
+    {%- if request.page_type == 'index' -%}
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap"
+        rel="stylesheet"
+      >
+    {%- endif -%}
+
     {%- render 'theme-mode-init' -%}
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
@@ -32,7 +41,7 @@
     {{ content_for_header }}
   </head>
 
-  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+  <body class="template-{{ request.page_type }} page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
     {% render 'welcome-splash' %}
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
@@ -160,5 +169,9 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
+
+    {%- if request.page_type == 'index' -%}
+      <script src="{{ 'lt-editorial.js' | asset_url }}" defer></script>
+    {%- endif -%}
   </body>
 </html>
