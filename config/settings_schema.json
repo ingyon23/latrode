@@ -2117,5 +2117,21 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "LATRODE: WhatsApp y confianza",
+    "settings": [
+      { "type": "header", "content": "Botón flotante de WhatsApp" },
+      { "type": "text", "id": "lt_whatsapp_number", "label": "Número de WhatsApp", "info": "Con indicativo y sin signos. Ejemplo Colombia: 573001234567. Si lo dejas vacío, el botón no se muestra." },
+      { "type": "text", "id": "lt_whatsapp_message", "label": "Mensaje inicial", "default": "Hola LATRODE, quiero más información." },
+      { "type": "header", "content": "Franja de confianza (antes del footer)" },
+      { "type": "checkbox", "id": "lt_trust_enabled", "label": "Mostrar franja", "default": true },
+      { "type": "text", "id": "lt_trust_1_title", "label": "Punto 1: título", "default": "Envíos" },
+      { "type": "text", "id": "lt_trust_1_text", "label": "Punto 1: texto", "default": "Consulta tiempos y costos al pagar" },
+      { "type": "text", "id": "lt_trust_2_title", "label": "Punto 2: título", "default": "Cambios y devoluciones" },
+      { "type": "text", "id": "lt_trust_2_text", "label": "Punto 2: texto", "default": "Revisa nuestra política" },
+      { "type": "text", "id": "lt_trust_3_title", "label": "Punto 3: título", "default": "Pago seguro" },
+      { "type": "text", "id": "lt_trust_3_text", "label": "Punto 3: texto", "default": "Pagos protegidos con Shopify" }
+    ]
   }
 ]

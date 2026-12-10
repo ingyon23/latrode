@@ -1,6 +1,4 @@
 {{ 'overflow-list.css' | asset_url | preload_tag: as: 'style' }}
 {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
 {{ 'latrode-theme.css' | asset_url | stylesheet_tag }}
-{%- if request.page_type == 'index' -%}
-  {{ 'lt-editorial.css' | asset_url | stylesheet_tag }}
-{%- endif -%}
+{{ 'lt-editorial.css' | asset_url | stylesheet_tag }}

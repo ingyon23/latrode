@@ -64,10 +64,10 @@ html[data-theme='dark'] {
   color-scheme: dark;
 
   /* Paleta oscura propia: neutros fríos, sin negro puro (evita halos y cansancio visual) */
-  --lt-bg: #0f1115;        --lt-bg-rgb: 15 17 21;
-  --lt-surface: #171a21;   --lt-surface-rgb: 23 26 33;
-  --lt-surface-2: #1f232c; --lt-surface-2-rgb: 31 35 44;
-  --lt-fg: #f2f4f8;        --lt-fg-rgb: 242 244 248;
+  --lt-bg: #12100c;        --lt-bg-rgb: 18 16 12;
+  --lt-surface: #1b1813;   --lt-surface-rgb: 27 24 19;
+  --lt-surface-2: #241f18; --lt-surface-2-rgb: 36 31 24;
+  --lt-fg: #f2efe6;        --lt-fg-rgb: 242 239 230;
 
   --color-background: var(--lt-bg);
   --color-background-rgb: var(--lt-bg-rgb);
@@ -82,6 +82,13 @@ html[data-theme='dark'] {
   --opacity-35-55: 0.55;
   --opacity-40-60: 0.6;
   --opacity-30-60: 0.6;
+
+  --lt-bubble-bg: var(--lt-fg);
+  --lt-bubble-text: var(--lt-bg);
+
+  /* Más contraste en textos secundarios (copyright, políticas, precios tachados) */
+  --opacity-muted-text: 0.72;
+  --opacity-subdued-text: 0.86;
 
   --color-error: #ff7a7a;
   --color-success: #4cd08a;
@@ -241,6 +248,88 @@ footer { border-top: var(--lt-border-width) solid var(--lt-border); }
   }
   .footer-content .menu__item a { padding-block: 0.5rem; }
 }
+
+/* ---------- Barra: una sola línea sutil ---------- */
+.header__row {
+  --border-bottom-color: var(--lt-border) !important;
+  --border-bottom-color-mobile: var(--lt-border) !important;
+}
+
+/* ---------- Tarjetas de producto: imagen y texto alineados ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-card img { transition: transform 400ms var(--lt-ease); }
+  .product-card:hover img { transform: scale(1.03); }
+}
+
+/* ---------- Franja de confianza ---------- */
+.lt-trust {
+  border-top: var(--lt-border-width) solid var(--lt-border);
+  padding-block: 1.75rem;
+}
+.lt-trust__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+.lt-trust__item { display: flex; align-items: center; gap: 0.875rem; }
+.lt-trust__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--lt-border-width) solid var(--lt-border);
+  border-radius: var(--lt-radius-md);
+}
+.lt-trust__copy { display: grid; gap: 0.125rem; line-height: 1.35; }
+.lt-trust__copy strong { font-weight: 600; font-size: var(--font-size--sm); }
+.lt-trust__copy span { font-size: var(--font-size--xs); color: var(--color-foreground-muted); }
+
+@media screen and (min-width: 750px) {
+  .lt-trust__list { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+}
+
+/* ---------- WhatsApp flotante ---------- */
+.lt-whatsapp {
+  position: fixed;
+  inset-inline-end: calc(1rem + var(--safe-area-inset-right, 0px));
+  bottom: calc(1rem + var(--safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--lt-radius-pill);
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
+  text-decoration: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lt-whatsapp { transition: transform var(--lt-dur) var(--lt-ease), box-shadow var(--lt-dur) var(--lt-ease); }
+  .lt-whatsapp:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 10px 26px rgb(0 0 0 / 0.38); }
+}
+/* En producto, sube un poco para no tapar el botón de comprar fijo */
+body:has(sticky-add-to-cart) .lt-whatsapp { bottom: calc(5.5rem + var(--safe-area-inset-bottom, 0px)); }
+
+/* ---------- Marca ---------- */
+.header-logo:not(:has(img))::before {
+  content: '';
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-inline-end: 0.5em;
+  vertical-align: -0.14em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none' stroke='black' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='8' y1='46' x2='128' y2='246'/%3E%3Cline x1='248' y1='46' x2='128' y2='246'/%3E%3Cline x1='8' y1='46' x2='48' y2='46'/%3E%3Cline x1='208' y1='46' x2='248' y2='46'/%3E%3Cpath d='M48 26 L128 166 L208 26 Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none' stroke='black' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='8' y1='46' x2='128' y2='246'/%3E%3Cline x1='248' y1='46' x2='128' y2='246'/%3E%3Cline x1='8' y1='46' x2='48' y2='46'/%3E%3Cline x1='208' y1='46' x2='248' y2='46'/%3E%3Cpath d='M48 26 L128 166 L208 26 Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Chat de Shopify Inbox: no chocar con WhatsApp ---------- */
+body:has(shopify-chat:defined) .lt-whatsapp { bottom: calc(5.5rem + var(--safe-area-inset-bottom, 0px)); }
 
 /* Impresión: siempre claro */
 @media print {

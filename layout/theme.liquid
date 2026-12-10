@@ -17,14 +17,12 @@
 
     {%- render 'view-transition-opt-in' -%}
 
-    {%- if request.page_type == 'index' -%}
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap"
-        rel="stylesheet"
-      >
-    {%- endif -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    >
 
     {%- render 'theme-mode-init' -%}
     {%- render 'meta-tags' -%}
@@ -156,6 +154,8 @@
         {{ content_for_layout }}
       </main>
 
+      {% render 'trust-strip' %}
+
       <footer>
         {% sections 'footer-group' %}
       </footer>
@@ -173,5 +173,6 @@
     {%- if request.page_type == 'index' -%}
       <script src="{{ 'lt-editorial.js' | asset_url }}" defer></script>
     {%- endif -%}
+    {% render 'whatsapp-button' %}
   </body>
 </html>
