@@ -225,7 +225,7 @@
 
 {% style %}
   .header__underlay {
-    --color-submenu: rgb({{effective_submenu_color.rgb}});
+    --color-submenu: {% if effective_submenu_color.rgb == settings.page_background_color.rgb %}var(--color-background){% else %}rgb({{ effective_submenu_color.rgb }}){% endif %};
   }
 {% endstyle %}
 {% stylesheet %}

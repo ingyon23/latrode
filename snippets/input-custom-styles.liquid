@@ -1,6 +1,7 @@
 {%- doc -%}
   Emits --color-input-* declarations for a `style=""` attribute. Blank settings are
-  skipped so the palette cascades.
+  skipped so the palette cascades. The default page surface (page background + page
+  text) is also skipped so automatic dark mode can restyle it via the :root palette.
 
   @param {object} block_settings - Block settings with input_background_color, input_text_color, input_border_color.
 
@@ -22,10 +23,6 @@
     assign contrast_var_rgb = 'var(--palette-lightest-rgb)'
   endif
 
-  if background_color != blank
-    echo '--color-input-background: [background_color];' | replace: '[background_color]', background_color
-  endif
-
   if text_color != blank
     assign effective_text_color = text_color
     assign effective_text_color_rgb = text_color.rgb
@@ -37,10 +34,25 @@
     assign effective_text_color_rgb = contrast_var_rgb
   endif
 
-  echo ' --color-input-text: [text_color];' | replace: '[text_color]', effective_text_color
-  echo ' --color-input-text-rgb: [text_color_rgb];' | replace: '[text_color_rgb]', effective_text_color_rgb
-
-  if border != blank
-    echo ' --color-input-border: [border];' | replace: '[border]', border
+  # When the input already uses the page background/text/border, emit nothing so the
+  # global palette (and its dark-mode override) cascades instead of pinning light hex.
+  assign is_page_surface = false
+  if settings.page_background_color != blank and background_color.rgb == settings.page_background_color.rgb and effective_text_color_rgb == settings.page_text_color.rgb
+    if border == blank or border.rgb == settings.page_text_color.rgb
+      assign is_page_surface = true
+    endif
   endif
+
+  unless is_page_surface
+    if background_color != blank
+      echo '--color-input-background: [background_color];' | replace: '[background_color]', background_color
+    endif
+
+    echo ' --color-input-text: [text_color];' | replace: '[text_color]', effective_text_color
+    echo ' --color-input-text-rgb: [text_color_rgb];' | replace: '[text_color_rgb]', effective_text_color_rgb
+
+    if border != blank
+      echo ' --color-input-border: [border];' | replace: '[border]', border
+    endif
+  endunless
 -%}

@@ -236,3 +236,89 @@
     background-color: var(--color-background);
   }
 {% endstyle %}
+
+{% comment %}
+  Automatic dark mode.
+
+  Follows the visitor's operating-system preference (prefers-color-scheme: dark)
+  and overrides only the semantic palette variables. Any intentionally customized
+  section/block color keeps its own values because those are scoped overrides;
+  surfaces that use the global page background inherit these variables (see
+  snippets/contrast-override.liquid).
+{% endcomment %}
+{% style %}
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+
+      /* Base surfaces */
+      --color-background: #121212;
+      --color-background-rgb: 18 18 18;
+      --color-foreground: #f4f4f4;
+      --color-foreground-rgb: 244 244 244;
+      --color-border: #f4f4f4;
+      --color-border-rgb: 244 244 244;
+
+      /* Dark backgrounds need stronger overlay opacities to stay visible */
+      --opacity-5-15: 0.15;
+      --opacity-10-25: 0.25;
+      --opacity-35-55: 0.55;
+      --opacity-40-60: 0.6;
+      --opacity-30-60: 0.6;
+
+      /* Primary button */
+      --color-primary-button-text: rgb(18 18 18);
+      --color-primary-button-background: rgb(244 244 244);
+      --color-primary-button-border: rgb(244 244 244);
+      --color-primary-button-focus-outline: rgb(244 244 244);
+      --color-primary-button-hover-text: rgb(18 18 18);
+      --color-primary-button-hover-background: rgb(224 224 224);
+      --color-primary-button-hover-border: rgb(224 224 224);
+
+      /* Secondary button */
+      --color-secondary-button-text: rgb(244 244 244);
+      --color-secondary-button-background: rgba(0, 0, 0, 0);
+      --color-secondary-button-border: rgb(244 244 244);
+      --color-secondary-button-hover-text: rgb(18 18 18);
+      --color-secondary-button-hover-background: rgb(244 244 244);
+      --color-secondary-button-hover-border: rgb(244 244 244);
+
+      /* Inputs */
+      --color-input-background: rgb(26 26 26);
+      --color-input-text: rgb(244 244 244);
+      --color-input-text-rgb: 244 244 244;
+      --color-input-border: rgb(150 150 150);
+
+      /* Variants */
+      --color-variant-background: rgb(26 26 26);
+      --color-variant-border: rgb(150 150 150);
+      --color-variant-text: rgb(244 244 244);
+      --color-variant-text-rgb: 244 244 244;
+      --color-variant-hover-background: rgb(40 40 40);
+      --color-variant-hover-text: rgb(244 244 244);
+      --color-variant-hover-border: rgb(244 244 244);
+
+      /* Selected variants */
+      --color-selected-variant-background: rgb(244 244 244);
+      --color-selected-variant-border: rgb(244 244 244);
+      --color-selected-variant-text: rgb(18 18 18);
+      --color-selected-variant-text-rgb: 18 18 18;
+      --color-selected-variant-hover-background: rgb(224 224 224);
+      --color-selected-variant-hover-text: rgb(18 18 18);
+      --color-selected-variant-hover-border: rgb(224 224 224);
+
+      /* Accessibility: lift status colors above the dark surface */
+      --color-error: #ff8a8a;
+      --color-success: #7ee2a8;
+
+      /* Shadows read as black on dark backgrounds */
+      --color-drawer-shadow-rgb: 0 0 0;
+      --color-popover-shadow-rgb: 0 0 0;
+    }
+
+    body {
+      color: var(--color-foreground);
+      background-color: var(--color-background);
+    }
+  }
+{% endstyle %}

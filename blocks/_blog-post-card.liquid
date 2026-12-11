@@ -18,7 +18,7 @@
   endif
 %}
 
-{% if block_settings.background_color != blank %}
+{% if block_settings.background_color != blank and block_settings.background_color.rgb != settings.page_background_color.rgb %}
   {% style %}
     blog-posts-list[section-id="{{ section.id }}"] .blog-post-item {
       --color-background: {{ block_settings.background_color }};

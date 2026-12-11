@@ -53,6 +53,35 @@
     assign has_background = true
   endif
 
+  # Automatic dark mode support: when a surface uses the global page background and
+  # page-default text/border (the common default, including popovers/drawers that pass
+  # the resolved palette), do not pin the resolved light palette color. Instead emit a
+  # minimal rule that reads the live :root variables, so
+  # `@media (prefers-color-scheme: dark)` can restyle it without !important.
+  # Explicit custom colors are untouched.
+  assign page_text_matches = false
+  if text_color == blank
+    assign page_text_matches = true
+  elsif text_color.rgb == settings.page_text_color.rgb
+    assign page_text_matches = true
+  endif
+
+  assign border_is_default = false
+  if border_color == blank
+    assign border_is_default = true
+  elsif border_color.rgb == settings.page_text_color.rgb
+    assign border_is_default = true
+  elsif settings.palette_input_border != blank and border_color.rgb == settings.palette_input_border.rgb
+    assign border_is_default = true
+  endif
+
+  assign is_page_background = false
+  if has_background and skip_contrast == false and settings.page_background_color != blank and background_color.rgb == settings.page_background_color.rgb
+    if page_text_matches and border_is_default
+      assign is_page_background = true
+    endif
+  endif
+
   if has_background and skip_contrast == false
     # Pick the palette extreme with better contrast based on background brightness.
     # The actual lightest/darkest values live in CSS vars set by color-palette.liquid.
@@ -101,7 +130,19 @@
   endif
 %}
 
-{% if has_background %}
+{% if has_background and is_page_background %}
+  {% style %}
+    .color-custom-{{ section_id }} {
+      color: var(--color-foreground);
+      background-color: var(--color-background);
+
+      {% if border_color != blank %}
+        --color-border: {{ border_color }};
+        --color-border-rgb: {{ border_color.rgb }};
+      {% endif %}
+    }
+  {% endstyle %}
+{% elsif has_background %}
   {% style %}
     .color-custom-{{ section_id }},
     .color-custom-{{ section_id }} .text-block {
