@@ -1,0 +1,30 @@
+{%- doc -%}
+  Renders the LATRODE geometric brand mark.
+
+  @param {string} [class] - CSS classes applied to the svg
+  @param {string} [style] - Inline style applied to the svg
+  @param {number} [stroke_width] - Stroke width in viewBox units (default 6)
+  @param {string} [aria_label] - Accessible label; when blank the svg is decorative
+
+  @example
+  {% render 'brand-mark', class: 'header-logo__brand-icon', stroke_width: 12 %}
+{%- enddoc -%}
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 256 256"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="{{ stroke_width | default: 6 }}"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  {% if class != blank %}class="{{ class }}"{% endif %}
+  {% if style != blank %}style="{{ style }}"{% endif %}
+  {% if aria_label != blank %}role="img" aria-label="{{ aria_label }}"{% else %}aria-hidden="true"{% endif %}
+  focusable="false"
+>
+  <line x1="8" y1="46" x2="128" y2="246" />
+  <line x1="248" y1="46" x2="128" y2="246" />
+  <line x1="8" y1="46" x2="48" y2="46" />
+  <line x1="208" y1="46" x2="248" y2="46" />
+  <path d="M48 26 L128 166 L208 26 Z" />
+</svg>

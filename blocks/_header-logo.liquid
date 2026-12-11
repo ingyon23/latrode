@@ -57,14 +57,21 @@
     {% endif %}
     data-testid="header-logo"
   >
-    {% render 'image',
-      image: settings.logo,
-      class: 'header-logo__image',
-      height: settings.logo_height,
-      alt_text_fallback: alt_text_fallback,
-      text_fallback: shop.name,
-      style: logo_style
-    %}
+    {% if settings.logo != blank %}
+      {% render 'image',
+        image: settings.logo,
+        class: 'header-logo__image',
+        height: settings.logo_height,
+        alt_text_fallback: alt_text_fallback,
+        text_fallback: shop.name,
+        style: logo_style
+      %}
+    {% else %}
+      <span class="header-logo__brand">
+        {% render 'brand-mark', class: 'header-logo__brand-icon', stroke_width: 12 %}
+        <span class="header-logo__brand-name">{{ shop.name }}</span>
+      </span>
+    {% endif %}
   </span>
 
   {% if use_inverse_logo %}
@@ -72,14 +79,21 @@
       class="header-logo__transparent-header-image-container"
       data-testid="header-logo-inverse"
     >
-      {% render 'image',
-        image: inverse_logo,
-        class: 'header-logo__image',
-        height: settings.logo_height,
-        alt_text_fallback: alt_text_fallback,
-        text_fallback: shop.name,
-        style: inverse_logo_style
-      %}
+      {% if inverse_logo != blank %}
+        {% render 'image',
+          image: inverse_logo,
+          class: 'header-logo__image',
+          height: settings.logo_height,
+          alt_text_fallback: alt_text_fallback,
+          text_fallback: shop.name,
+          style: inverse_logo_style
+        %}
+      {% else %}
+        <span class="header-logo__brand">
+          {% render 'brand-mark', class: 'header-logo__brand-icon', stroke_width: 12 %}
+          <span class="header-logo__brand-name">{{ shop.name }}</span>
+        </span>
+      {% endif %}
     </span>
   {% endif %}
 </a>
@@ -131,6 +145,23 @@
       height: var(--header-logo-image-height);
       width: var(--header-logo-image-width);
     }
+  }
+
+  .header-logo__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+
+  .header-logo__brand-icon {
+    height: 1.2em;
+    width: auto;
+    flex: none;
+    display: block;
+  }
+
+  .header-logo__brand-name {
+    white-space: nowrap;
   }
 
   .header-logo__solid-header-image-container {
