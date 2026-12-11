@@ -1,4 +1,4 @@
-<div id="welcome-splash" style="position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#181A1B;color:#E8E6E3;opacity:1;transition:opacity .5s ease;">
+<div id="welcome-splash" style="position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--color-background);color:var(--color-foreground);opacity:1;transition:opacity .5s ease;">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="LATRODE" style="width:clamp(96px,30vw,168px);height:auto;display:block;">
     <line x1="8" y1="46" x2="128" y2="246"/>
     <line x1="248" y1="46" x2="128" y2="246"/>
@@ -11,10 +11,6 @@
   (function () {
     var s = document.getElementById('welcome-splash');
     if (!s || sessionStorage.getItem('welcome_splash_seen')) { if (s) s.remove(); return; }
-    var bg = getComputedStyle(document.documentElement).getPropertyValue('--color-background').trim();
-    var fg = getComputedStyle(document.documentElement).getPropertyValue('--color-foreground').trim();
-    if (/^\d+\s+\d+\s+\d+$/.test(bg)) s.style.background = 'rgb(' + bg + ')';
-    if (/^\d+\s+\d+\s+\d+$/.test(fg)) s.style.color = 'rgb(' + fg + ')';
     s.style.display = 'flex';
     sessionStorage.setItem('welcome_splash_seen', '1');
     function hide() { s.style.opacity = '0'; setTimeout(function () { if (s.parentNode) s.remove(); }, 520); }
