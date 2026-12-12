@@ -24,6 +24,28 @@
   }
 
   /*
+    Integrated product card: the media only rounds its top corners so it sits
+    flush against the title/price band, and the band's last block rounds the
+    bottom of the card.
+  */
+  .product-card .card-gallery {
+    border-radius: var(--border-radius, 0) var(--border-radius, 0) 0 0;
+  }
+
+  .product-card__content.product-grid__card:has(.text-block--background) {
+    gap: 0;
+  }
+
+  .product-card .text-block--background {
+    display: block;
+    width: 100%;
+  }
+
+  .product-card__content:has(.text-block--background) product-price.text-block--background {
+    border-radius: 0 0 var(--text-corner-radius, 0) var(--text-corner-radius, 0);
+  }
+
+  /*
     Product cards are narrow, so group content stacks on mobile. A group that
     turns "vertical on mobile" off renders without .mobile-column and keeps the
     horizontal direction it was given.
