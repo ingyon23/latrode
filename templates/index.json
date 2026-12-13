@@ -260,7 +260,7 @@
                 "text_color": "#000000",
                 "background": true,
                 "background_color": "#FFFFFF",
-                "corner_radius": 14,
+                "corner_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
