@@ -111,7 +111,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>——ARMARIO——</h3>",
+                "text": "<h3>————ARMARIO————</h3>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "center",
