@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "main": {
       "type": "product-information",
@@ -39,7 +38,6 @@
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
-            "icons_style": "arrow",
             "slideshow_controls_style": "counter",
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "right",
@@ -118,7 +116,6 @@
                 "border_opacity": 100,
                 "border_color": "",
                 "border_radius": 0,
-                "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
                 "padding-block-start": 0,
@@ -168,9 +165,6 @@
                     "letter_spacing": "normal",
                     "case": "none",
                     "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
                     "padding-block-start": 4,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
@@ -225,7 +219,6 @@
                 "stacking": true,
                 "text_color": "",
                 "show_pickup_availability": false,
-                "show_physical_stores": true,
                 "gift_card_form": true,
                 "recipient_button_style": "default",
                 "recipient_button_background": "{{ settings.color_palette.background }}",
@@ -251,7 +244,7 @@
                   "type": "quantity",
                   "static": true,
                   "settings": {
-                    "input_style": "custom",
+                    "input_style": "default",
                     "input_background_color": "{{ settings.color_palette.background }}",
                     "input_text_color": "{{ settings.color_palette.foreground }}",
                     "input_border_color": "{{ settings.color_palette.foreground }}",
@@ -264,8 +257,8 @@
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button-custom",
-                    "custom_button_background": "#1c5311",
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
                     "custom_button_text": "{{ settings.color_palette.background }}",
                     "custom_button_border": "{{ settings.color_palette.background }}"
                   },
@@ -295,7 +288,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "text_color": "#592a2a",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -338,7 +331,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<p>También te puede gustar&nbsp;</p>",
+            "text": "<h3>You may also like </h3>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -411,7 +404,7 @@
                 "wrap": "pretty",
                 "text_color": "#ffffff",
                 "background": true,
-                "background_color": "#070d03",
+                "background_color": "#070D03",
                 "corner_radius": 0,
                 "padding-block-start": 4,
                 "padding-block-end": 0,
@@ -435,13 +428,13 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "text_color": "#ffffff",
-                "background": true,
-                "background_color": "#070d03",
-                "corner_radius": 14,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "background": true,
+                "background_color": "#070D03",
+                "corner_radius": 14
               },
               "blocks": {}
             }
