@@ -15,6 +15,7 @@
         "button_H9gpTf": {
           "type": "button",
           "name": "t:names.button",
+          "disabled": true,
           "settings": {
             "label": "Tu ritmo. Tu piel.",
             "link": "shopify://collections/all",
